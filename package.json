@@ -1,0 +1,13 @@
+{
+	"name": "worker-a",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"cf-typegen": "wrangler --cwd worker-a types && wrangler --cwd worker-b types -c wrangler.jsonc -c ../worker-a/wrangler.jsonc",
+		"type-check": "tsc -p ./worker-a && tsc -p ./worker-b"
+	},
+	"devDependencies": {
+		"typescript": "^5.5.2",
+		"wrangler": "^4.43.0"
+	}
+}
